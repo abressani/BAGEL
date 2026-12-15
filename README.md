@@ -38,6 +38,7 @@ daneel -i <input_file> -d rf
 daneel -i <input_file> -d cnn
 daneel -i <input_file> --explain
 daneel -i <input_file> --dream
+daneel -i <input_file> --btfr model
 ```
 
 All the paths are read from the input file, so the command can be run from any
@@ -50,7 +51,6 @@ directory, including one outside the repository.
 - `-d, --detection {rf,cnn}`: Train and test a classifier on GalaxyMNIST: `rf` = Random Forest, `cnn` = convolutional neural network (PyTorch)
 - `--dream`: Train a generative adversarial network (GAN) on GalaxyMNIST and generate synthetic galaxies
 - `-o, --output`: Output path for the `--galaxy` plot (default: `galaxy.png`)
-- `-a, --atmosphere`: Reserved for the course atmosphere exercise
 - `--index`: Zero-based index of the galaxy to plot with `--galaxy`. It is only used when the `galaxy` section of the input file has no `index`. Valid range: 0–7999 for the train split
 
 ### Examples
@@ -184,6 +184,40 @@ gan = GalaxyGAN({"data_root": "/absolute/path/to/data", "epochs": 10})
 gan.train(gan.load_images())
 galaxies = gan.generate(16)      # array (16, 64, 64, 3) with values in [0, 1]
 ```
+## Baryonic Tully-Fisher relation
+
+```bash
+daneel -i path_to_the_parameters.yaml --btfr model
+```
+
+This generates and analyse the Baryonic Tully-Fischer Relation (BTFR), which connects the flat rotation velocity of galaxies to their baryonic mass: 
+[
+x = \log_{10}(V_f / \mathrm{km,s^{-1}})
+]
+
+[
+y = \log_{10}(M_b / M_\odot) = s x + b
+]
+
+All the settings are read from the `btfr\model` section of the YAML file. The output, in
+`output_dir`, is:
+
+- `assignment3_taskE_btfr.dat`: Synthetic dataset containing (x), (y), (\sigma_x) and (\sigma_y)
+- `assignment3_taskE_btfr.png`: Labelled BTFR plot with measurement error bars and the true input relation
+- `assignment3_taskE_parameters.txt`: Record of the input parameters, scatter convention, random seed and data format
+
+The model lives in the reusable module `daneel.btfr.btfr_generator_class`:
+```python
+from daneel.btfr.btfr_generator_class import BTFRGenerator
+
+generator = BTFRGenerator({
+    "slope": 3.8,
+    "seed": 42,
+    "n_galaxies": 123
+})
+generator.run()
+```
+
 
 ## Input File Format
 

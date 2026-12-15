@@ -14,8 +14,8 @@ def find_repo_root(start: Path) -> Path:
     if (candidate / "data" / "SPARC" / "BTFR_Lelli2019.mrt").exists():
       return candidate
   raise FileNotFoundError(
-      "Impossibile trovare data/SPARC/BTFR_Lelli2019.mrt risalendo le cartelle"
-      " da " + str(start)
+      "Impossible to find data/SPARC/BTFR_Lelli2019.mrt in folders"
+      " from " + str(start)
   )
 
 

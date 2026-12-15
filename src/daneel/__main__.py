@@ -2,7 +2,6 @@ import argparse
 from datetime import datetime, timezone
 from pathlib import Path
 
-from daneel.detection import TransitModel
 from daneel.parameters import Parameters
 from daneel.galaxies import morphology
 from daneel.galaxies.ML_Classifier import GalaxyRandomForest, GalaxyCNN
@@ -24,6 +23,8 @@ def main():
          "(settings from the 'explain' section of the input file)")
     actions.add_argument("-g", "--galaxy", action="store_true", help="Plot a GalaxyMNIST galaxy and its radial brightness profile "
         "(data_root, split and index are read from the 'galaxy' section of the input file)")
+    actions.add_argument("--btfr", choices=["model"], default=None, help="BTFR: 'model' = generate a synthetic dataset (section 'btfr: model'); "
+         "'retrieve' = dynesty inference (section 'btfr: retrieve')")
     parser.add_argument("-o", "--output", default=None, help="Output image for --transit (default: lc.png) or --galaxy (default: galaxy.png)")
     parser.add_argument("-idx", "--index", type=int, default=None, help="GalaxyMNIST image index; only used with --galaxy when the "
         "input file's 'galaxy' section has no 'index'")
@@ -130,8 +131,18 @@ def main():
         except (ValueError, FileNotFoundError) as exc:
             parser.error(str(exc))
 
-    elif args.atmosphere:
-        parser.error("atmospheric characterisation is not implemented yet; use --transit")
+    elif args.btfr == "model":
+        btfr_pars = input_pars.get("btfr")
+        if not isinstance(btfr_pars, dict) or not isinstance(btfr_pars.get("model"), dict):
+            parser.error("input file must contain a 'btfr' section with a 'model' subsection")
+
+        from daneel.btfr.btfr_generator_class import BTFRGenerator
+
+        try:
+            BTFRGenerator(btfr_pars["model"]).run()
+        except ValueError as exc:
+            parser.error(str(exc))
+
 
     finish = datetime.now(timezone.utc)
     print(f"Daneel completed in {(finish - start).total_seconds():.2f}s")
