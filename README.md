@@ -306,6 +306,21 @@ dream:
 Only `data_root` is required. The output file names can be changed with the optional
 keys `figure`, `real_figure` and `report`.
 
+For the BTFR model part:
+```yaml
+btfr:
+  model:
+    slope: 3.8
+    intercept: 2.0   
+    scatter: vertical
+    n_galaxies: 100
+    vmin: 20
+    vmax: 300
+    sigma_x_range: [0.01, 0.04]
+    sigma_y_range: [0.05, 0.15]
+    seed: 42
+    output_dir: /ca26/ext_volume/local_BAGEL/output_prova
+```
 
 ## Development
 

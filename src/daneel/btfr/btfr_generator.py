@@ -12,7 +12,7 @@ from pathlib import Path
 SLOPE = 3.8        #from Lelli et al. 2019
 INTERCEPT = 2.0    #Vf = 100 km/s gives Mb ca 10^9.6 Msun
 SIGMA_INT = 0.10   #intrinsic vertical scatter [dex]
-N = 123            #number of mock galaxies
+N = 100            #number of mock galaxies
 SEED = 42          #for reproducibility
 X_RANGE = (1.3, 2.5)        #Vf from 20 to ca 316 km/s
 ERR_X_RANGE = (0.01, 0.04)  #sigma_x [dex] (ca 2-9% on Vf)
@@ -20,7 +20,7 @@ ERR_Y_RANGE = (0.05, 0.15)  #sigma_y [dex]
 
 #output
 ROOT = Path(__file__).resolve().parents[3]
-OUT_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "output_prova"
+OUT_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Assignment3"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

@@ -1,6 +1,0 @@
-Task B - SPARC Baryonic Tully-Fisher Relation (Lelli et al. 2019)
-initial table rows = 153
-selected sample size = 123
-selection criteria = finite Vf > 0, finite e_Vf >= 0, finite log(Mb) and e_log(Mb) >= 0
-mass assumptions = M*/L_[3.6] = 0.5 (from table Note 1); complete details from Lelli et al. (2019) Sec. 3 / App. A
-published fitting convention & results = [fill from Lelli et al. 2019: method, scatter type, slope, intercept/norm, scatter]
