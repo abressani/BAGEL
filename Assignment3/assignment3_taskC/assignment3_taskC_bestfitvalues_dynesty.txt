@@ -1,0 +1,13 @@
+Pearson r: 0.991708; p-value: 0.000000
+Spearman rho: 0.990411; p-value: 0.000000
+Kendall tau: 0.920808; p-value: 0.000000
+Scatter convention: ORTHOGONAL (s in orthogonal-distance units)
+Prior: slope U(2.8821, 4.7826) (uniform), intercept U(0.1311, 3.73), sigma U[0, 0.3254]
+ln Z = 170.3856 +/- 0.1277
+Maximum ln L: 180.6
+Slope (ML, median, upper error, lower error): 3.864; 3.865; +0.04923; -0.04642
+Intercept (ML, median, upper error, lower error): 1.871; 1.871; +0.0893; -0.09282
+Intrinsic scatter (ML, median, upper error, lower error): 0.01708; 0.01699; +0.006143; -0.007621
+ML rms observed scatter (vertical): 0.1634
+ML rms observed scatter (orthogonal): 0.04095
+Likelihood calls: 41648; samples: 15545; sampling efficiency: 36.2%
